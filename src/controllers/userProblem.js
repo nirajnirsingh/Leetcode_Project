@@ -233,8 +233,8 @@ const getProblemById = async (req, res) => {
       return res.status(400).send("Missing Id field");
     }
 
-    const obtainedProblem = await Problem.findById(id);
-    if (obtainedProblem.length === 0) {
+    const obtainedProblem = await Problem.findById(id).select('title description difficulties visibleTestCases startCode referenceSolution');
+    if (!obtainedProblem) {
       return res.status(404).send("Problem is not Present");
     }
 
@@ -249,7 +249,7 @@ const getProblemById = async (req, res) => {
 const getAllProblem = async (req, res) => {
 
   try {
-    const obtainedProblem = await Problem.find({});
+    const obtainedProblem = await Problem.find({}).select('_id title  difficulties tags');
     if (!obtainedProblem) {
       return res.status(404).send("Problem is not Present");
     }

@@ -35,6 +35,12 @@ const userMiddleware = async (req, res, next) =>{
     next();
 
   }catch(err){
+
+
+    console.log("--- MIDDLEWARE FAILED ---");
+    console.log("The exact error caught is:", err.message);
+    console.log("-------------------------");
+
    res.status(500).send("Server error: " + err);
 
   }

@@ -28,7 +28,7 @@ const submissionSchema = new Schema({
   status: {
     type: String,
     enum: ['pending', 'accepted','wrong', 'error'],
-    default: pending
+    default: 'pending'
   },
   runtime: {
     type: Number,

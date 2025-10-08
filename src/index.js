@@ -6,13 +6,15 @@ const cookieParser = require('cookie-parser');
 const authRouter = require('./routes/userAuthentication');
 const redisClient = require('./config/redis');
 
-const problemRouter = require("./routes/problemCreater")
+const problemRouter = require("./routes/problemCreater");
+const submitRouter = require('./routes/submit')
 
 app.use(express.json());
 app.use(cookieParser());
 
 app.use('/user', authRouter);
 app.use('/problem', problemRouter);
+app.use('/submit', submitRouter);
 
 const InitalizeConnection = async ()=>{
 

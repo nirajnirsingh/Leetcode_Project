@@ -58,7 +58,7 @@ const createProblem = async (req, res) => {
 
   //     for(const test of testResult){
   //       if(test.status_id != 3){
-  //         return res.status(400).send("error occured at rammandir");
+  //         return res.status(400).send("error occured at greater noida");
   //       }
   //     }
   //   }

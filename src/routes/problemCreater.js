@@ -2,7 +2,7 @@ const express = require('express');
 const problemRouter = express.Router();
 const adminMiddleware = require('../middleware/adminMiddleware');
 const userMiddleware = require('../middleware/userMiddleware')
-const { createProblem, updateProblem, deleteProblem, getProblemById, getAllProblem } = require("../controllers/userProblem")
+const { createProblem, updateProblem, deleteProblem, getProblemById, getAllProblem,solvedAllProblemByUser} = require("../controllers/userProblem")
 
 
 
@@ -28,8 +28,8 @@ const { createProblem, updateProblem, deleteProblem, getProblemById, getAllProbl
 //  problemRouterouter.get('/problems', getFilteredProblems);
 
 
-// //solved Problem by user
-//   problemRouter.get('/problemSolvedByUser', userMiddleware, allSolvedProblemByUser);
+//solved Problem by user
+  problemRouter.get('/problemSolvedByUser', userMiddleware, solvedAllProblemByUser);
 
 
 

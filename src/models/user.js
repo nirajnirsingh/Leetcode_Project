@@ -40,7 +40,11 @@ const userSchema = new Schema({
   },
 
   problemSolved:{
-    type: [String]
+    type: [{
+       type: Schema.Types.ObjectId,
+       ref: 'problem'
+    }],
+    unique : true
   },
 
   password:{

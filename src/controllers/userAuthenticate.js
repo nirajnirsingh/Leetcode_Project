@@ -4,6 +4,7 @@ const validate = require("../utils/validator");
 const bcrypt = require("bcrypt");
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
+const Submission = require('../models/submission');
 
 
 
@@ -115,5 +116,22 @@ const adminRegister = async (req, res) => {
 
 }
 
+const deleteProfile = async (req, res) => {
+  
 
-module.exports = { register, login, logout, adminRegister};
+  try {
+
+   const userId  = req.result._id;
+    
+   await User.findByIdAndDelete(userId);
+   await Submission.deleteMany({userId});
+
+    res.status(201).send("deleted Successfully");
+
+
+  } catch (error) {
+    res.status(404).send("errorrrrr : "+ error);
+  }
+}
+
+module.exports = { register, login, logout, adminRegister, deleteProfile};

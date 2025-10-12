@@ -14,7 +14,7 @@ app.use(cookieParser());
 
 app.use('/user', authRouter);
 app.use('/problem', problemRouter);
-app.use('/submit', submitRouter);
+app.use('/submission', submitRouter);
 
 const InitalizeConnection = async ()=>{
 
